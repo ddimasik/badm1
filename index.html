@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Infinite Color Loop</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+        transition: background-color 0.5s ease;
+        color: black;
+        overflow: hidden;
+    }
+    #message, #number {
+        font-size: 10vw;
+        font-weight: bold;
+        opacity: 0;
+        transition: opacity 0.5s ease;
+        text-align: center;
+        text-transform: lowercase; /* Ensures "rival hit" appears in lowercase */
+    }
+    #number {
+        font-size: 50vw;
+        font-weight: bold;
+        opacity: 0;
+        transition: opacity 0.5s ease;
+    }
+</style>
+</head>
+<body>
+    <div id="number"></div>
+    <div id="message">rival' turn</div>
+
+    <script>
+    const body = document.body;
+    const message = document.getElementById("message");
+    const numberDisplay = document.getElementById("number");
+
+    // Function to start the loop
+    function startLoop() {
+        numberDisplay.style.opacity = 0;
+
+      // Step 1: Green screen
+        body.style.backgroundColor = "blue";
+        message.style.opacity = 1; // Show text
+
+        setTimeout(() => {
+        // Step 2: Red screen
+            body.style.backgroundColor = "red";
+            message.style.opacity = 0;
+
+            setTimeout(() => {
+                // Step 3: White screen + random number
+                body.style.backgroundColor = "white";
+
+                //   const randomNumber = Math.floor(Math.random() * 6) + 1;
+                const randomNumber = Math.random() < 0.5 ? 1 : 6;
+                numberDisplay.textContent = randomNumber;
+
+                // Fade in number
+                setTimeout(() => {
+                    numberDisplay.style.opacity = 1;
+
+                    // After showing number, wait 1 second and loop again
+                    setTimeout(startLoop, 3000); // my move and hit
+                }, 100); // Fade-in delay
+            }, 500); // Red for ?? seconds - my pre-jump
+        }, 3000); // blue for ?? seconds - rival' hit
+    }
+
+    // Start the loop
+    startLoop();
+    </script>
+</body>
+</html>
